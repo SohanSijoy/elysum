@@ -123,7 +123,7 @@ export default function Home() {
             <span className="eyebrow" style={{ opacity: 0.6, display: 'block', marginBottom: '1rem' }}>Status</span>
           </Reveal>
           <Reveal delay={200}>
-            <h2 style={{ fontSize: 'clamp(3.5rem, 7vw, 6.5rem)', lineHeight: 1.05, maxWidth: '18ch', margin: '0 auto' }}>
+            <h2 style={{ fontSize: 'clamp(2.5rem, 7vw, 6.5rem)', lineHeight: 1.05, maxWidth: '18ch', margin: '0 auto' }}>
               Commissions are currently open for Q3.
             </h2>
           </Reveal>

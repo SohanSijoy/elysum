@@ -50,8 +50,14 @@
     text-align: left;
     color: #fff;
     width: 100%;
-    padding-top: 15vh;
-    /* Push down */
+    padding-top: 25vh;
+    /* Push down to clear mobile header */
+}
+
+@media (min-width: 768px) {
+    .hero-content {
+        padding-top: 15vh;
+    }
 }
 
 .hero-title {
@@ -160,6 +166,10 @@
 
 /* Staggered layout for desktop - Exaggerated asymmetry */
 @media (min-width: 768px) {
+    .project-item {
+        margin-bottom: 0;
+    }
+
     .projects-grid {
         gap: 15vh 2rem;
         /* Massive vertical gap */

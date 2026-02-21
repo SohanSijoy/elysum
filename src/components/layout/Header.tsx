@@ -8,7 +8,7 @@ export default function Header() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
-        <header className="header">
+        <header className={`header ${isMobileMenuOpen ? "menu-open" : ""}`}>
             <div className="container header-inner">
                 <Link href="/" className="logo">
                     ELYSIUM

@@ -47,7 +47,7 @@
 .timeline-event {
     padding-left: 2rem;
     /* Space for the line */
-    margin-bottom: 30vh;
+    margin-bottom: 15vh;
     position: relative;
     transition: opacity var(--transition-slow);
     opacity: 0.4;
@@ -58,7 +58,7 @@
 }
 
 .timeline-event:last-child {
-    margin-bottom: 20vh;
+    margin-bottom: 10vh;
 }
 
 .event-num {
@@ -67,7 +67,7 @@
 
 .event-title {
     margin-bottom: 1.5rem;
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 8vw, 2.5rem);
 }
 
 .event-desc {
@@ -83,6 +83,14 @@
 }
 
 @media (min-width: 768px) {
+    .timeline-event {
+        margin-bottom: 30vh;
+    }
+
+    .timeline-event:last-child {
+        margin-bottom: 20vh;
+    }
+
     .timeline-events {
         grid-column: 1 / 7;
         /* Left half */

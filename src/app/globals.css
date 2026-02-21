@@ -9,18 +9,18 @@
   --color-separator: #D1CDC7;
 
   /* Typography Scales (International Editorial Extremes) */
-  --font-size-h1: clamp(4.5rem, 10vw, 9.5rem);
+  --font-size-h1: clamp(2.5rem, 12vw, 9.5rem);
   /* Massive, undeniable scale */
   --line-height-h1: 1;
   /* Tighter leading for massive text block stacking */
   --tracking-h1: -0.04em;
   /* Very tight spacing on display serif */
 
-  --font-size-h2: clamp(3rem, 6vw, 5.5rem);
+  --font-size-h2: clamp(2rem, 8vw, 5.5rem);
   --line-height-h2: 1.1;
   --tracking-h2: -0.02em;
 
-  --font-size-h3: clamp(2rem, 3.5vw, 3.5rem);
+  --font-size-h3: clamp(1.5rem, 5vw, 3.5rem);
   --line-height-h3: 1.2;
 
   --font-size-eyebrow: 0.75rem;
@@ -94,6 +94,7 @@ h1 {
   line-height: var(--line-height-h1);
   letter-spacing: var(--tracking-h1);
   font-weight: 400;
+  overflow-wrap: break-word;
 }
 
 h2 {
@@ -102,6 +103,7 @@ h2 {
   line-height: var(--line-height-h2);
   letter-spacing: var(--tracking-h2);
   font-weight: 400;
+  overflow-wrap: break-word;
 }
 
 h3 {
@@ -109,6 +111,7 @@ h3 {
   font-size: var(--font-size-h3);
   line-height: var(--line-height-h3);
   font-weight: 400;
+  overflow-wrap: break-word;
 }
 
 .eyebrow {

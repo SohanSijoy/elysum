@@ -10,6 +10,10 @@
     mix-blend-mode: difference;
 }
 
+.header.menu-open {
+    mix-blend-mode: normal;
+}
+
 .header-inner {
     display: flex;
     justify-content: space-between;
@@ -22,6 +26,11 @@
     letter-spacing: 0.1em;
     color: #fff;
     /* White so difference blend mode makes it dark on light bgs */
+    transition: color var(--transition-fast);
+}
+
+.header.menu-open .logo {
+    color: var(--color-primary);
 }
 
 .desktop-nav {
@@ -91,6 +100,11 @@
     transform: translateY(0) rotate(-45deg);
 }
 
+.header.menu-open .hamburger::before,
+.header.menu-open .hamburger::after {
+    background-color: var(--color-primary);
+}
+
 /* Mobile Overlay */
 .mobile-overlay {
     position: fixed;
@@ -108,15 +122,13 @@
     transition: opacity var(--transition-slow);
     mix-blend-mode: normal;
     /* Override header's blend mode for full screen */
+    overscroll-behavior: contain;
+    /* Prevent background scrolling */
 }
 
 .mobile-overlay.open {
     opacity: 1;
     pointer-events: auto;
-}
-
-.mobile-overlay.open+* {
-    /* Try to fix color of hamburger when open */
 }
 
 .mobile-nav {

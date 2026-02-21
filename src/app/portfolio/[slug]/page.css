@@ -49,8 +49,8 @@
 }
 
 .project-title-large {
-    font-size: clamp(5rem, 12vw, 12rem);
-    /* Aggressive size */
+    font-size: clamp(3.5rem, 12vw, 12rem);
+    /* Lower minimum size for mobile */
     line-height: 0.9;
     letter-spacing: -0.05em;
     mix-blend-mode: difference;
@@ -105,8 +105,14 @@
 .project-gallery {
     display: flex;
     flex-direction: column;
-    gap: 15vh;
-    /* Heavier padding between image rows */
+    gap: 5vh;
+    /* Reduced padding for mobile */
+}
+
+@media (min-width: 768px) {
+    .project-gallery {
+        gap: 15vh;
+    }
 }
 
 .gallery-full {

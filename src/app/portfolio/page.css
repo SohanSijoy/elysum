@@ -21,8 +21,14 @@
 
 .filter-list {
     display: flex;
-    gap: 2rem;
+    gap: 1rem;
     flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+    .filter-list {
+        gap: 2rem;
+    }
 }
 
 .filter-btn {
