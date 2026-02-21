@@ -1,0 +1,132 @@
+.process-page {
+    padding-top: 20vh;
+}
+
+.process-header {
+    margin-bottom: 20vh;
+}
+
+.process-intro {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.timeline-container {
+    position: relative;
+}
+
+/* Timeline vertical line */
+.timeline-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+    background-color: var(--color-separator);
+    z-index: -1;
+}
+
+@media (min-width: 768px) {
+    .timeline-line {
+        background-color: var(--color-accent);
+        opacity: 0.5;
+        /* Bronze color from prompt */
+    }
+}
+
+.timeline-grid {
+    align-items: start;
+}
+
+.timeline-events {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-event {
+    padding-left: 2rem;
+    /* Space for the line */
+    margin-bottom: 30vh;
+    position: relative;
+    transition: opacity var(--transition-slow);
+    opacity: 0.4;
+}
+
+.timeline-event.active {
+    opacity: 1;
+}
+
+.timeline-event:last-child {
+    margin-bottom: 20vh;
+}
+
+.event-num {
+    margin-bottom: 1rem;
+}
+
+.event-title {
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+}
+
+.event-desc {
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    line-height: 1.6;
+}
+
+/* Timeline visuals */
+.timeline-visuals {
+    display: none;
+    /* Hide on mobile to simplify layout */
+}
+
+@media (min-width: 768px) {
+    .timeline-events {
+        grid-column: 1 / 7;
+        /* Left half */
+    }
+
+    .timeline-visuals {
+        display: block;
+        grid-column: 8 / 13;
+        /* Right half */
+        position: sticky;
+        top: 20vh;
+        /* Sticky relative to viewport */
+        height: 60vh;
+        /* Container for images */
+    }
+
+    .sticky-visual-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .sticky-visual {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: opacity 800ms var(--ease-global), transform 800ms var(--ease-global);
+    }
+
+    .visual-active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 10;
+    }
+
+    .visual-inactive {
+        opacity: 0;
+        transform: scale(1.05);
+        /* Slight zoom out when appearing */
+        z-index: 1;
+    }
+}

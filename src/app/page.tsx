@@ -1,65 +1,139 @@
 import Image from "next/image";
+import Button from "@/components/ui/Button";
+import Reveal from "@/components/ui/Reveal";
+import "./page.css";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero">
+        <div className="hero-bg" />
+        <div className="hero-content container">
+          <Reveal delay={200}>
+            <h1>Architecture of the Senses.</h1>
+          </Reveal>
+          <Reveal delay={400}>
+            <p className="hero-sub eyebrow">Curating timeless interiors for the uncompromising.</p>
+          </Reveal>
+          <Reveal delay={600}>
+            <div className="hero-ctas">
+              <Button href="/portfolio" variant="solid" className="btn-hero-solid">View Portfolio</Button>
+            </div>
+          </Reveal>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="philosophy container section-padding">
+        <div className="grid philosophy-grid">
+          <div className="philosophy-eyebrow">
+            <Reveal>
+              <h2 className="eyebrow">Our Ethos</h2>
+            </Reveal>
+          </div>
+          <div className="philosophy-text">
+            <Reveal delay={200}>
+              <h2>We distill the complexities of living into spaces of profound architectural silence.</h2>
+            </Reveal>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="projects-preview section-padding">
+        <div className="container">
+          <div className="grid projects-grid">
+            <div className="project-item item-1">
+              <Reveal>
+                <div className="project-image-wrapper">
+                  <div className="project-image item-1-img" />
+                </div>
+                <div className="project-meta">
+                  <h3>The Penthouse</h3>
+                  <p className="eyebrow">Tribeca</p>
+                </div>
+              </Reveal>
+            </div>
+            <div className="project-item item-2">
+              <Reveal delay={200}>
+                <div className="project-image-wrapper">
+                  <div className="project-image item-2-img" />
+                </div>
+                <div className="project-meta">
+                  <h3>Coastal Retreat</h3>
+                  <p className="eyebrow">Malibu</p>
+                </div>
+              </Reveal>
+            </div>
+            <div className="project-item item-3">
+              <Reveal>
+                <div className="project-image-wrapper">
+                  <div className="project-image item-3-img" />
+                </div>
+                <div className="project-meta">
+                  <h3>Historic Townhouse</h3>
+                  <p className="eyebrow">London</p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="client-experience">
+        <div className="grid experience-grid">
+          <div className="experience-image">
+            <div className="exp-img-inner" />
+          </div>
+          <div className="experience-text">
+            <Reveal>
+              <p className="experience-quote">
+                <i>"Their ability to translate abstract desire into structural reality is profound. It is not just design; it is curation."</i>
+              </p>
+              <p className="eyebrow">— Private Client, London</p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="process-snapshot container section-padding">
+        <div className="grid process-grid">
+          <div className="process-stage">
+            <Reveal>
+              <span className="eyebrow">01.</span>
+              <h3>Discovery & Alignment</h3>
+            </Reveal>
+          </div>
+          <div className="process-stage">
+            <Reveal delay={200}>
+              <span className="eyebrow">02.</span>
+              <h3>Conceptual Architecture</h3>
+            </Reveal>
+          </div>
+          <div className="process-stage">
+            <Reveal delay={400}>
+              <span className="eyebrow">03.</span>
+              <h3>Execution & Build</h3>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="final-cta section-padding" style={{ paddingBottom: '25vh' }}>
+        <div className="container final-cta-inner">
+          <Reveal>
+            <span className="eyebrow" style={{ opacity: 0.6, display: 'block', marginBottom: '1rem' }}>Status</span>
+          </Reveal>
+          <Reveal delay={200}>
+            <h2 style={{ fontSize: 'clamp(3.5rem, 7vw, 6.5rem)', lineHeight: 1.05, maxWidth: '18ch', margin: '0 auto' }}>
+              Commissions are currently open for Q3.
+            </h2>
+          </Reveal>
+          <Reveal delay={400}>
+            <div style={{ marginTop: '2rem' }}>
+              <Button href="/contact" variant="solid" className="submit-inquiry-btn">Submit Request</Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

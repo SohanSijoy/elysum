@@ -1,0 +1,197 @@
+/* Hero */
+.project-hero {
+    position: relative;
+    height: 100vh;
+    /* Full viewport height for cinematic feel */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* overflow: hidden removed so title can bleed down */
+    margin-top: 0;
+}
+
+.project-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    /* Constrain to viewport since hero overflow is visible */
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    background-attachment: fixed;
+    /* Simple Parallax */
+}
+
+.project-hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-image-overlay);
+    z-index: -1;
+}
+
+.project-hero-content {
+    color: #fff;
+    width: 100%;
+    position: absolute;
+    bottom: -15vh;
+    /* Massive overlap into whitespace below */
+    left: var(--page-margin);
+    text-align: left;
+    z-index: 10;
+    /* Ensure it layers over the next section */
+}
+
+.project-title-large {
+    font-size: clamp(5rem, 12vw, 12rem);
+    /* Aggressive size */
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    mix-blend-mode: difference;
+    /* Allow it to read over both image and white bg */
+}
+
+/* Meta Grid */
+.meta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-separator);
+}
+
+.meta-item p {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 cols since we removed 2 items */
+        gap: 6rem;
+    }
+}
+
+/* Narrative */
+.project-narrative {
+    display: flex;
+    justify-content: center;
+    padding-top: 5vh;
+}
+
+.narrative-text {
+    max-width: 500px;
+    /* Reduced for ultra editorial read */
+    text-align: center;
+    font-size: 1.5rem;
+    /* Increased size */
+    line-height: 1.8;
+}
+
+/* Gallery */
+.project-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15vh;
+    /* Heavier padding between image rows */
+}
+
+.gallery-full {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    /* Force CSS break out of container */
+}
+
+.gallery-full img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-halves {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .gallery-halves {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4rem;
+    }
+}
+
+.gallery-half img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+}
+
+/* Materials */
+.project-materials {
+    background-color: var(--color-secondary);
+    margin-top: 10vh;
+}
+
+.materials-title {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .materials-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+.material-item img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    /* Crop macro shots closely */
+    display: block;
+}
+
+/* Pagination */
+.project-pagination {
+    text-align: center;
+}
+
+.pagination-link {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+    display: inline-block;
+}
+
+.pagination-link span {
+    font-style: italic;
+}
+
+.pagination-link:hover {
+    opacity: 0.6;
+}

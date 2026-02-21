@@ -1,0 +1,182 @@
+.contact-page {
+    padding-top: 15vh;
+    min-height: 100vh;
+}
+
+.contact-grid {
+    align-items: start;
+    gap: 4rem;
+    /* large gap to separate info and form */
+}
+
+/* Left side */
+.contact-info {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.contact-header {
+    margin-bottom: 2rem;
+}
+
+.contact-line {
+    display: block;
+    line-height: var(--line-height-h1);
+}
+
+.contact-line.indent {
+    margin-left: 10vw;
+    /* Asymmetric break for contact page */
+}
+
+.contact-intro {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 45ch;
+    margin-top: 1.5rem;
+    color: var(--color-primary);
+}
+
+.studio-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-group p {
+    font-family: var(--font-sans), sans-serif;
+}
+
+/* Right side */
+.contact-form-wrapper {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+.form-group {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    /* Add spacing between inputs */
+}
+
+/* Native input/select resets */
+.contact-form input,
+.contact-form select {
+    width: 100%;
+    padding: 1rem 0;
+    padding-top: 1.5rem;
+    /* space for label */
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-primary);
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    color: var(--color-primary);
+    border-radius: 0;
+    outline: none;
+    appearance: none;
+    transition: border-color var(--transition-fast);
+}
+
+.contact-form input:focus,
+.contact-form select:focus {
+    border-bottom-color: var(--color-accent);
+}
+
+/* Floating label trick for inputs */
+.form-group label {
+    position: absolute;
+    top: 1.25rem;
+    left: 0;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    color: var(--color-primary);
+    opacity: 0.6;
+    transition: all var(--transition-fast);
+    pointer-events: none;
+}
+
+/* When input is focused OR has value (placeholder not shown), float the label */
+.form-group input:focus~label,
+.form-group input:not(:placeholder-shown)~label {
+    top: 0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 1;
+    color: var(--color-accent);
+}
+
+/* Select specific styling */
+.select-group label {
+    /* Initial state can be the same, but we manually trigger .filled Class if there's a React value */
+}
+
+.select-group label.filled,
+.select-group select:focus~label {
+    top: 0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 1;
+    color: var(--color-accent);
+}
+
+.select-arrow {
+    position: absolute;
+    right: 0;
+    bottom: 1rem;
+    width: 10px;
+    height: 10px;
+    border-right: 1px solid var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.contact-form select {
+    padding-right: 2rem;
+}
+
+.form-submit {
+    margin-top: 2rem;
+}
+
+.submit-btn {
+    width: 100%;
+    /* Or auto based on preference. Full width feels solid on mobile. */
+}
+
+@media (min-width: 768px) {
+    .contact-info {
+        grid-column: 1 / 7;
+        /* Take up half the width */
+    }
+
+    .contact-form-wrapper {
+        grid-column: 7 / 13;
+        /* Take up the other half */
+        margin-top: 5rem;
+        /* Push form down slightly to align with text visually */
+    }
+
+    .submit-btn {
+        width: auto;
+    }
+}

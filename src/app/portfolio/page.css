@@ -1,0 +1,151 @@
+.portfolio-page {
+    padding-top: 10vh;
+    /* Account for fixed header */
+}
+
+.portfolio-header {
+    padding-bottom: 2rem;
+}
+
+.portfolio-filters {
+    position: sticky;
+    top: 0;
+    /* Or height of header if header wasn't mix-blend/transparent */
+    z-index: 50;
+    background-color: var(--color-base);
+    /* Needs bg to cover scrolling content */
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-separator);
+}
+
+.filter-list {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-primary);
+    opacity: 0.5;
+    transition: opacity var(--transition-fast);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    opacity: 1;
+}
+
+.portfolio-gallery {
+    min-height: 100vh;
+}
+
+.masonry-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8vh;
+    /* Massive spacing between items */
+}
+
+@media (min-width: 768px) {
+    .masonry-grid {
+        /* Remove 2-column forced grid, let items span if needed or remain large 1-column */
+        grid-template-columns: repeat(12, 1fr);
+        align-items: start;
+        gap: 15vh 2rem;
+    }
+
+    /* Create massive staggered CSS masonry effect across 12 cols, repeating every 3 */
+    .masonry-item:nth-child(3n + 1) {
+        grid-column: 2 / 11;
+        /* Massive left-aligned, leaving very little right space */
+    }
+
+    .masonry-item:nth-child(3n + 2) {
+        grid-column: 5 / 13;
+        /* Large right-aligned */
+        margin-top: 30vh;
+        /* Increased Massive stagger */
+    }
+
+    .masonry-item:nth-child(3n) {
+        grid-column: 1 / -1;
+        /* Edge to edge breaker */
+        margin-top: 20vh;
+    }
+}
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* For overlay text positioning */
+}
+
+.portfolio-img-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+    position: relative;
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform var(--transition-slow);
+    /* Extremely slow zoom */
+}
+
+.portfolio-card:hover .portfolio-img {
+    transform: scale(1.01);
+    /* Barely perceptible zoom for mature feel */
+}
+
+.portfolio-meta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-image-overlay);
+    /* Dark tint */
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+    /* Slow fade */
+    color: var(--color-base);
+    text-align: center;
+    pointer-events: none;
+    /* Let clicks pass through to link */
+}
+
+.portfolio-card:hover .portfolio-meta {
+    opacity: 1;
+}
+
+.portfolio-meta h3 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: 0.5rem;
+    transform: translateY(3px);
+    /* Extremely subtle movement */
+    transition: transform var(--transition-slow);
+}
+
+.portfolio-meta p {
+    color: var(--color-separator);
+    transform: translateY(3px);
+    transition: transform var(--transition-slow);
+}
+
+.portfolio-card:hover .portfolio-meta h3,
+.portfolio-card:hover .portfolio-meta p {
+    transform: translateY(0);
+}

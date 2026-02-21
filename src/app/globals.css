@@ -1,26 +1,174 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color Palette */
+  --color-base: #F7F6F3;
+  --color-secondary: #E8E5DF;
+  --color-primary: #2A2928;
+  --color-accent: #8C7A6B;
+  --color-image-overlay: rgba(42, 41, 40, 0.1);
+  /* #2A2928 at 10% (more subtle) */
+  --color-separator: #D1CDC7;
+
+  /* Typography Scales (International Editorial Extremes) */
+  --font-size-h1: clamp(4.5rem, 10vw, 9.5rem);
+  /* Massive, undeniable scale */
+  --line-height-h1: 1;
+  /* Tighter leading for massive text block stacking */
+  --tracking-h1: -0.04em;
+  /* Very tight spacing on display serif */
+
+  --font-size-h2: clamp(3rem, 6vw, 5.5rem);
+  --line-height-h2: 1.1;
+  --tracking-h2: -0.02em;
+
+  --font-size-h3: clamp(2rem, 3.5vw, 3.5rem);
+  --line-height-h3: 1.2;
+
+  --font-size-eyebrow: 0.75rem;
+  --tracking-eyebrow: 0.2em;
+  /* Emphasize elegance */
+
+  --font-size-body: 1.125rem;
+  --line-height-body: 1.75;
+  /* Extremely spacious reading */
+
+  /* Grid & Spacing */
+  --grid-max-width: 1700px;
+  /* Wider canvas max */
+  --grid-gap: 2rem;
+  --page-margin: 6vw;
+  /* Slightly heavier page inset */
+  --section-spacing: 35vh;
+  /* Massive 20%+ increase for luxurious void */
+
+  /* Animation Easing (Extremely soft, almost invisible luxury) */
+  --ease-global: cubic-bezier(0.33, 1, 0.68, 1);
+  --transition-fast: 800ms var(--ease-global);
+  --transition-slow: 2000ms var(--ease-global);
+  /* Extremely slow hovering */
+  --transition-reveal: 2000ms var(--ease-global);
+  /* Painfully slow, confident fade */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (max-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --grid-gap: 1rem;
+    --page-margin: 1rem;
+    --section-spacing: 10vh;
   }
 }
 
+/* Rest */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-base);
+  color: var(--color-primary);
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* CSS Page Transition Fade */
+  animation: layoutFadeIn 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes layoutFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Typography Classes */
+h1 {
+  font-family: var(--font-serif), serif;
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+  letter-spacing: var(--tracking-h1);
+  font-weight: 400;
+}
+
+h2 {
+  font-family: var(--font-serif), serif;
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--tracking-h2);
+  font-weight: 400;
+}
+
+h3 {
+  font-family: var(--font-serif), serif;
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--font-size-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+p {
+  max-width: 55ch;
+  /* Reduced width for editorial reading */
+}
+
+/* Layout Classes */
+.container {
+  max-width: var(--grid-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+.page-transition {
+  animation: pageFade 400ms var(--ease-global);
+}
+
+@keyframes pageFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility Animations */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(5px);
+  /* Almost imperceptible vertical movement */
+  transition: opacity var(--transition-reveal), transform var(--transition-reveal);
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
 }
